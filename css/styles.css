@@ -1,0 +1,1912 @@
+/* ========================================
+   RESET E CONFIGURAÇÕES GERAIS
+   ======================================== */
+
+/* Reseta margens, preenchimentos e define box-sizing para todos os elementos */
+* {
+    margin: 0; /* Remove todas as margens padrão */
+    padding: 0; /* Remove todos os preenchimentos padrão */
+    box-sizing: border-box; /* Inclui padding e border na largura/altura total */
+}
+
+/* Configurações gerais para html e body */
+html, body {
+    width: 100%; /* Largura total da viewport */
+    height: 100%; /* Altura total da viewport */
+    scroll-behavior: smooth; /* Rolagem suave para âncoras */
+    background-color: #000000; /* Cor de fundo preta */
+    overflow-x: hidden; /* Remove rolagem horizontal */
+}
+
+/* ========================================
+   HEADER E NAVEGAÇÃO
+   ======================================== */
+
+/* Estilização do cabeçalho principal */
+.header {
+    background-color: #037603f9; /* Verde com transparência */
+    height: 100px; /* Altura fixa do header */
+    position: fixed; /* Fixa o header no topo */
+    width: 100%; /* Largura total */
+    top: 0; /* Posiciona no topo da página */
+    z-index: 999; /* Garante que fique acima de outros elementos */
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif; /* Fonte específica */
+}
+
+/* Container da navbar */
+.navbar .container {
+    display: flex; /* Layout flexbox */
+    align-items: center; /* Alinha itens verticalmente ao centro */
+    justify-content: space-between; /* Espaço entre os elementos */
+    max-width: 1400px; /* Largura máxima do container */
+    padding: 0 20px; /* Padding lateral */
+}
+
+/* Lista de navegação principal */
+.navbar-nav {
+    display: flex; /* Layout flexbox */
+    align-items: center; /* Alinha itens verticalmente */
+    justify-content: center; /* Centraliza horizontalmente */
+    width: 100%; /* Largura total */
+    margin: 0; /* Remove margens */
+    padding: 0; /* Remove preenchimentos */
+    list-style: none; /* Remove marcadores de lista */
+    gap: 15px; /* Espaço entre os itens */
+}
+
+/* Seções da navbar (esquerda, centro, direita) */
+.nav-section-left,
+.nav-section-center,
+.nav-section-right {
+    display: flex; /* Layout flexbox */
+    align-items: center; /* Alinha itens verticalmente */
+    list-style: none; /* Remove marcadores de lista */
+    margin: 0; /* Remove margens */
+    padding: 0; /* Remove preenchimentos */
+}
+
+/* Seções central e direita com gap */
+.nav-section-center,
+.nav-section-right {
+    gap: 5px; /* Pequeno espaço entre itens */
+}
+
+/* Itens individuais das seções */
+.nav-section-left li,
+.nav-section-center li,
+.nav-section-right li {
+    list-style: none; /* Remove marcadores de lista */
+}
+
+/* Divisor visual entre seções */
+.nav-divider {
+    width: 1px; /* Largura fina */
+    height: 40px; /* Altura do divisor */
+    background-color: rgba(255, 237, 211, 0.4); /* Cor bege transparente */
+    margin: 0 15px; /* Margem lateral */
+}
+
+/* ========================================
+   BOTÕES E LINKS DA NAVEGAÇÃO
+   ======================================== */
+
+/* Botão com efeito de texto */
+.botaoTexto {
+    font-size: 16px; /* Tamanho da fonte */
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; /* Fonte específica */
+    background: transparent; /* Fundo transparente */
+    border: none; /* Sem borda */
+    color: #ffedd3; /* Cor bege clara */
+    position: relative; /* Para posicionamento do pseudo-elemento */
+    transition: 0.6s; /* Transição suave */
+    cursor: pointer; /* Cursor de pointer */
+    margin-top: 10px; /* Margem superior */
+    text-decoration: none; /* Remove sublinhado */
+    display: inline-block; /* Display inline-block */
+}
+
+/* Linha animada abaixo do botão */
+.botaoTexto::before {
+    content: ""; /* Conteúdo vazio */
+    position: absolute; /* Posicionamento absoluto */
+    left: 0; /* Alinha à esquerda */
+    bottom: 0; /* Alinha na base */
+    height: 2px; /* Altura da linha */
+    width: 0; /* Largura inicial zero */
+    background-color: #ffc506; /* Cor amarela */
+    transition: 0.5s; /* Transição suave */
+}
+
+/* Efeito hover no botão */
+.botaoTexto:hover {
+    color: #fff; /* Cor branca no hover */
+    text-decoration: none; /* Remove sublinhado */
+}
+
+/* Animação da linha no hover */
+.botaoTexto:hover::before {
+    width: 100%; /* Expande a linha para largura total */
+}
+
+/* Botão atual/página atual */
+.botaoTextoAtual {
+    font-size: 16px; /* Tamanho da fonte */
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; /* Fonte específica */
+    background: transparent; /* Fundo transparente */
+    border: none; /* Sem borda */
+    color: #ffedd3; /* Cor bege clara */
+    position: relative; /* Para posicionamento do pseudo-elemento */
+    cursor: pointer; /* Cursor de pointer */
+    margin-top: 10px; /* Margem superior */
+    margin-left: 0; /* Remove margem esquerda */
+    text-decoration: none; /* Remove sublinhado */
+    display: inline-block; /* Display inline-block */
+}
+
+/* Hover do botão atual */
+.botaoTextoAtual:hover {
+    color: #fff; /* Cor branca no hover */
+    text-decoration: none; /* Remove sublinhado */
+}
+
+/* Linha fixa abaixo do botão atual */
+.botaoTextoAtual::before {
+    content: ""; /* Conteúdo vazio */
+    position: absolute; /* Posicionamento absoluto */
+    left: 0; /* Alinha à esquerda */
+    bottom: 0; /* Alinha na base */
+    height: 2px; /* Altura da linha */
+    width: 100%; /* Largura total */
+    background-color: #ffc506; /* Cor amarela */
+}
+
+/* Botão do WhatsApp */
+.botaoTextoZap {
+    margin-top: 10px; /* Margem superior */
+    color: #ffffff; /* Cor branca */
+    position: relative; /* Para efeitos de posicionamento */
+    font-weight: 400; /* Peso da fonte normal */
+    transition: all 0.3s; /* Transição suave para todas as propriedades */
+    border-radius: 10px; /* Bordas arredondadas */
+    background-color: rgb(16, 80, 3); /* Verde escuro */
+    padding: 8px 15px; /* Espaçamento interno */
+    text-decoration: none; /* Remove sublinhado */
+    display: inline-block; /* Display inline-block */
+}
+
+/* Efeito hover no botão do WhatsApp */
+.botaoTextoZap:hover {
+    color: #ffc243; /* Cor amarela no hover */
+    transition: all 0.3s; /* Transição suave */
+    font-weight: 400; /* Mantém peso da fonte */
+    transform: translateY(-1.5px); /* Eleva levemente o botão */
+    background-color: floralwhite; /* Fundo branco floral */
+    border-radius: 10px; /* Bordas arredondadas */
+    box-shadow: 5px 5px 0px #ffc506; /* Sombra amarela */
+    text-decoration: none; /* Remove sublinhado */
+}
+
+/* ========================================
+   DROPDOWN MENU
+   ======================================== */
+.menu {
+  font-size: 16px;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  color: #ffedd3;
+  width: fit-content;
+  display: flex;
+  list-style: none;
+  margin-top: 6px;
+}
+
+.menu a {
+  text-decoration: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.menu .link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 30px;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.48s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.menu .link::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #ffc506;
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.48s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.menu .link svg {
+  width: 12px;
+  height: 12px;
+  fill: #000000;
+  transition: all 0.48s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.menu .item {
+  position: relative;
+}
+
+.menu .item .submenu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: absolute;
+  top: 100%;
+  border-radius: 0 0 16px 16px;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #cccccc;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-12px);
+  transition: all 0.48s cubic-bezier(0.23, 1, 0.32, 1);
+  z-index: 1;
+  pointer-events: none;
+  list-style: none;
+}
+
+.menu .item:hover .submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+  border-top: transparent;
+  border-color: #ffc506;
+}
+
+.menu .item:hover .link {
+  color: #ffffff;
+  border-radius: 16px 16px 0 0;
+}
+
+.menu .item:hover .link::after {
+  transform: scaleX(1);
+  transform-origin: right;
+}
+
+.menu .item:hover .link svg {
+  fill: #ffffff;
+  transform: rotate(-180deg);
+}
+
+.submenu .submenu-item {
+  width: 100%;
+  transition: all 0.48s cubic-bezier(0.23, 1, 0.32, 1);
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+.submenu .submenu-link {
+  display: block;
+  padding: 12px 24px;
+  width: 100%;
+  position: relative;
+  text-align: center;
+  transition: all 0.48s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.submenu .submenu-item:last-child .submenu-link {
+  border-bottom: none;
+}
+
+.submenu .submenu-link::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: scaleX(0);
+  width: 100%;
+  height: 100%;
+  background-color: #ffc506;
+  z-index: -1;
+  transform-origin: left;
+  transition: transform 0.48s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.submenu .submenu-link:hover:before {
+  transform: scaleX(1);
+  transform-origin: right;
+}
+
+.submenu .submenu-link:hover {
+  color: #ffffff;
+}
+
+/* ========================================
+   BOTÃO TOGGLER (HAMBURGER MENU)
+   ======================================== */
+
+/* Botão hamburger para mobile */
+.navbar-toggler {
+    border: 2px solid rgba(255, 237, 211, 0.6); /* Borda bege transparente */
+    background-color: rgba(255, 194, 67, 0.1); /* Fundo amarelo muito transparente */
+    padding: 10px; /* Espaçamento interno */
+    border-radius: 8px; /* Bordas arredondadas */
+    transition: all 0.3s ease; /* Transição suave */
+    cursor: pointer; /* Cursor de pointer */
+}
+
+/* Efeito hover no botão hamburger */
+.navbar-toggler:hover {
+    background-color: rgba(255, 194, 67, 0.3); /* Fundo amarelo mais opaco */
+    border-color: #ffc506; /* Borda amarela */
+    transform: scale(1.05); /* Aumenta levemente */
+}
+
+/* Estado focus do botão hamburger */
+.navbar-toggler:focus {
+    outline: none; /* Remove contorno padrão */
+    box-shadow: 0 0 0 3px rgba(255, 194, 67, 0.4); /* Sombra de foco amarela */
+}
+
+/* Ícone do botão hamburger */
+.navbar-toggler-icon {
+    background-image: url('data:image/svg+xml;charset=utf8,%3Csvg viewBox%3D%220 0 30 30%22 xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath stroke%3D%22rgba%28255, 237, 211, 1%29%22 stroke-width%3D%223%22 stroke-linecap%3D%22round%22 stroke-miterlimit%3D%2210%22 d%3D%22M4 7h22M4 15h22M4 23h22%22/%3E%3C/svg%3E'); /* SVG com três linhas */
+    width: 28px; /* Largura do ícone */
+    height: 28px; /* Altura do ícone */
+    display: inline-block; /* Display inline-block */
+}
+
+/* ========================================
+   IMAGENS
+   ======================================== */
+
+/* Logo principal */
+#imagemLogo {
+    width: 100px; /* Largura fixa */
+    height: 100px; /* Altura fixa */
+}
+
+/* ========================================
+   BANNER PRINCIPAL - SERVIÇOS
+   ======================================== */
+
+/* Banner principal da página de serviços */
+.banner-servicos {
+    background: #2d5016 url('../imagens/banner03.jpg') no-repeat center center; /* Cor sólida + imagem de fallback */
+    background-size: cover; /* Cobre toda a área */
+    background-position: center; /* Centraliza a imagem */
+    background-attachment: fixed; /* Efeito parallax */
+    height: 600px; /* Altura fixa */
+    display: flex; /* Layout flexbox */
+    align-items: center; /* Centraliza verticalmente */
+    justify-content: center; /* Centraliza horizontalmente */
+    width: 100%; /* Largura total */
+    position: relative; /* Para pseudo-elemento */
+    margin-top: 100px; /* Compensa header fixo */
+    margin-bottom: 0; /* Sem margem inferior */
+}
+
+/* Overlay escuro com gradiente animado */
+.banner-servicos::before {
+    content: ''; /* Conteúdo vazio */
+    position: absolute; /* Posicionamento absoluto */
+    top: 0; /* Topo do banner */
+    left: 0; /* Lado esquerdo */
+    right: 0; /* Lado direito */
+    bottom: 0; /* Base do banner */
+    background: linear-gradient(45deg, rgba(0, 0, 0, 0.7), rgba(3, 118, 3, 0.3)); /* Gradiente verde e preto */
+    animation: gradientShift 8s ease infinite; /* Animação contínua */
+}
+
+/* Animação do gradiente de overlay */
+@keyframes gradientShift {
+    0%, 100% { opacity: 0.6; } /* Opacidade padrão */
+    50% { opacity: 0.8; } /* Opacidade aumentada no meio */
+}
+
+/* Conteúdo do banner */
+.banner-content {
+    position: relative; /* Acima do overlay */
+    z-index: 2; /* Garante que fique acima do overlay */
+    text-align: center; /* Texto centralizado */
+    padding: 0 20px; /* Padding lateral */
+}
+
+/* Título principal do banner */
+.banner-servicos h1 {
+    color: #ffc243; /* Cor amarela */
+    font-size: 80px; /* Tamanho grande */
+    font-weight: bold; /* Negrito */
+    text-shadow: 4px 4px 12px rgba(0,0,0,0.9), 0 0 30px rgba(255, 194, 67, 0.5); /* Sombra dupla */
+    letter-spacing: 4px; /* Espaçamento entre letras */
+    animation: fadeInScale 1.2s ease-out; /* Animação de entrada */
+    margin-bottom: 20px; /* Margem inferior */
+    text-transform: uppercase; /* Texto em maiúsculas */
+}
+
+/* Subtítulo do banner */
+.banner-subtitle {
+    color: #fff; /* Cor branca */
+    font-size: 26px; /* Tamanho médio */
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.9); /* Sombra suave */
+    animation: fadeInUp 1.5s ease-out; /* Animação de entrada */
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; /* Fonte específica */
+    font-weight: 300; /* Peso leve */
+    letter-spacing: 1px; /* Pequeno espaçamento entre letras */
+}
+
+/* Animação de fade in com escala */
+@keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.8) translateY(-30px); } /* Estado inicial */
+    to { opacity: 1; transform: scale(1) translateY(0); } /* Estado final */
+}
+
+/* Animação de fade in subindo */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); } /* Estado inicial */
+    to { opacity: 1; transform: translateY(0); } /* Estado final */
+}
+
+/* ========================================
+   SEÇÃO QUEM SOMOS
+   ======================================== */
+
+/* Título principal das seções */
+.section-main-title {
+    color: #ffc243; /* Cor amarela */
+    text-align: center; /* Texto centralizado */
+    font-size: 45px; /* Tamanho grande */
+    font-weight: 200; /* Peso leve */
+    margin-bottom: 20px; /* Margem inferior */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fonte específica */
+}
+
+/* Container de seção com grid */
+.section {
+    display: grid; /* Layout grid */
+    grid-template-columns: 1fr 1fr; /* Duas colunas iguais */
+    gap: 50px; /* Espaço entre colunas */
+    align-items: center; /* Alinha itens verticalmente */
+    margin-bottom: 80px; /* Margem inferior */
+}
+
+/* Cabeçalho da seção com ícone */
+.section-title {
+    display: flex; /* Layout flexbox */
+    align-items: center; /* Alinha itens verticalmente */
+    gap: 15px; /* Espaço entre ícone e texto */
+    margin-bottom: 30px; /* Margem inferior */
+}
+
+/* Ícone da seção */
+.icon {
+    width: 32px; /* Largura fixa */
+    height: 32px; /* Altura fixa */
+    color: #f59e0b; /* Cor laranja */
+    flex-shrink: 0; /* Não reduz tamanho */
+}
+
+/* Título da seção */
+.section-title h2 {
+    font-size: 2rem; /* Tamanho relativo */
+    font-weight: bold; /* Negrito */
+    color: #f59e0b; /* Cor laranja */
+}
+
+/* Container de conteúdo textual */
+.text-content {
+    width: 100%; /* Largura total */
+}
+
+/* Parágrafos do conteúdo */
+.text-content p {
+    color: #d4d4d8; /* Cor cinza clara */
+    font-size: 1.125rem; /* Tamanho relativo */
+    margin-bottom: 20px; /* Margem inferior */
+    line-height: 1.8; /* Altura de linha aumentada */
+}
+
+/* Texto em destaque */
+.highlight {
+    color: #f59e0b; /* Cor laranja */
+    font-weight: 600; /* Peso semi-negrito */
+}
+
+/* Wrapper da imagem com efeitos */
+.image-wrapper {
+    position: relative; /* Para pseudo-elementos */
+    width: 100%; /* Largura total */
+}
+
+/* Efeito de glow ao redor da imagem */
+.image-glow {
+    position: absolute; /* Posicionamento absoluto */
+    inset: -4px; /* Expande 4px para todos os lados */
+    background: linear-gradient(to right, #d97706, #f59e0b); /* Gradiente laranja */
+    border-radius: 8px; /* Bordas arredondadas */
+    opacity: 0.25; /* Transparência */
+    filter: blur(10px); /* Desfoque */
+    transition: opacity 0.3s; /* Transição suave */
+}
+
+/* Aumenta opacidade do glow no hover */
+.image-wrapper:hover .image-glow {
+    opacity: 0.5; /* Mais visível */
+}
+
+/* Container principal da imagem */
+.image-container {
+    position: relative; /* Para posicionamento */
+    background-color: #18181b; /* Fundo escuro */
+    border-radius: 8px; /* Bordas arredondadas */
+    overflow: hidden; /* Esconde transbordamento */
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); /* Sombra intensa */
+    border: 1px solid #27272a; /* Borda cinza escura */
+}
+
+/* Imagem com orientação vertical */
+.image-vertical {
+    width: 100%; /* Largura total */
+    height: 400px; /* Altura fixa */
+    object-fit: cover; /* Cobre o container mantendo proporção */
+    display: block; /* Display block */
+}
+
+/* Imagem com orientação horizontal */
+.image-horizontal {
+    width: 100%; /* Largura total */
+    height: 300px; /* Altura fixa */
+    display: block; /* Display block */
+}
+
+/* ========================================
+   SEÇÃO DE VÍDEO
+   ======================================== */
+
+/* Seção de vídeo */
+.video-section {
+    margin-top: 100px; /* Margem superior */
+}
+
+/* Cabeçalho da seção de vídeo */
+.video-header {
+    display: flex; /* Layout flexbox */
+    align-items: center; /* Alinha itens verticalmente */
+    justify-content: center; /* Centraliza horizontalmente */
+    gap: 15px; /* Espaço entre ícone e texto */
+    margin-bottom: 50px; /* Margem inferior */
+}
+
+/* Título da seção de vídeo */
+.video-header h2 {
+    font-size: 2rem; /* Tamanho relativo */
+    font-weight: bold; /* Negrito */
+    color: #f59e0b; /* Cor laranja */
+}
+
+/* Wrapper do vídeo */
+.video-wrapper {
+    max-width: 500px; /* Largura máxima */
+    margin: 0 auto; /* Centraliza horizontalmente */
+}
+
+/* Container do vídeo */
+.video-container {
+    position: relative; /* Para posicionamento */
+    background-color: #18181b; /* Fundo escuro */
+    border-radius: 8px; /* Bordas arredondadas */
+    overflow: hidden; /* Esconde transbordamento */
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); /* Sombra intensa */
+    border: 1px solid #27272a; /* Borda cinza escura */
+}
+
+/* Elemento de vídeo */
+.video-container video {
+    width: 100%; /* Largura total */
+    height: auto; /* Altura automática */
+    max-height: 700px; /* Altura máxima */
+    display: block; /* Display block */
+}
+
+/* Legenda do vídeo */
+.video-caption {
+    text-align: center; /* Texto centralizado */
+    color: #a1a1aa; /* Cor cinza média */
+    margin-top: 30px; /* Margem superior */
+    font-style: italic; /* Itálico */
+}
+
+/* ========================================
+   CARDS DE VÍDEO DOS PROFISSIONAIS
+   ======================================== */
+
+/* Container dos profissionais */
+.profissionais-container {
+    max-width: 1400px; /* Largura máxima */
+    margin: 0 auto; /* Centraliza horizontalmente */
+    padding: 0 20px; /* Padding lateral */
+}
+
+/* Grid de cards dos profissionais */
+.profissionais-grid {
+    display: flex; /* Layout flexbox */
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center; /* Centraliza verticalmente */
+    flex-wrap: wrap; /* Quebra linha se necessário */
+    gap: 40px; /* Espaço entre cards */
+}
+
+/* Card individual de vídeo */
+.video-card {
+    position: relative; /* Para posicionamento absoluto de filhos */
+    width: 330px; /* Largura fixa */
+    height: 450px; /* Altura fixa */
+    border-radius: 12px; /* Bordas arredondadas */
+    overflow: hidden; /* Esconde transbordamento */
+    cursor: pointer; /* Cursor de pointer */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Transições suaves */
+}
+
+/* Efeito hover no card */
+.video-card:hover {
+    transform: translateY(-10px); /* Eleva o card */
+    box-shadow: 6px 6px 0 0 #037603e2; /* Sombra verde */
+    border: 1px solid #ffc506; /* Borda amarela */
+}
+
+/* Imagem e vídeo dentro do card */
+.video-card img,
+.video-card video {
+    position: absolute; /* Posicionamento absoluto */
+    top: 0; /* Topo do card */
+    left: 0; /* Lado esquerdo */
+    width: 100%; /* Largura total */
+    height: 100%; /* Altura total */
+    object-fit: cover; /* Cobre o container */
+    transition: opacity 0.5s ease; /* Transição suave de opacidade */
+}
+
+/* Imagem inicial */
+.video-card img {
+    opacity: 1; /* Visível inicialmente */
+    z-index: 2; /* Acima do vídeo */
+}
+
+/* Vídeo */
+.video-card video {
+    opacity: 0; /* Invisível inicialmente */
+    z-index: 1; /* Abaixo da imagem */
+}
+
+/* Esconde imagem no hover */
+.video-card:hover img {
+    opacity: 0; /* Torna invisível */
+}
+
+/* Mostra vídeo no hover */
+.video-card:hover video {
+    opacity: 1; /* Torna visível */
+}
+
+/* Overlay do vídeo */
+.video-overlay {
+    position: absolute; /* Posicionamento absoluto */
+    top: 0; /* Topo do card */
+    left: 0; /* Lado esquerdo */
+    width: 100%; /* Largura total */
+    height: 100%; /* Altura total */
+    display: flex; /* Layout flexbox */
+    align-items: center; /* Centraliza verticalmente */
+    justify-content: center; /* Centraliza horizontalmente */
+    background: rgba(0, 0, 0, 0.3); /* Overlay escuro */
+    z-index: 3; /* Acima de imagem e vídeo */
+    opacity: 1; /* Visível inicialmente */
+    transition: opacity 0.3s ease; /* Transição suave */
+    pointer-events: none; /* Não intercepta eventos de mouse */
+}
+
+/* Esconde overlay no hover */
+.video-card:hover .video-overlay {
+    opacity: 0; /* Torna invisível */
+}
+
+/* Ícone de play */
+.play-icon {
+    width: 50px; /* Largura fixa */
+    height: 50px; /* Altura fixa */
+    border-radius: 50%; /* Circular */
+    background: rgba(255, 194, 67, 0.9); /* Fundo amarelo */
+    position: relative; /* Para pseudo-elemento */
+    margin-left: 270px; /* Posiciona à direita */
+    margin-bottom: 385px; /* Posiciona na parte inferior */
+}
+
+/* Triângulo do ícone de play */
+.play-icon::after {
+    content: ''; /* Conteúdo vazio */
+    position: absolute; /* Posicionamento absoluto */
+    top: 50%; /* Centro vertical */
+    left: 55%; /* Levemente à direita do centro */
+    transform: translate(-50%, -50%); /* Centraliza */
+    border-left: 18px solid #000; /* Triângulo apontando para direita */
+    border-top: 12px solid transparent; /* Completa o triângulo */
+    border-bottom: 12px solid transparent; /* Completa o triângulo */
+}
+
+/* ========================================
+   DESTAQUE COM MISSÃO - HOME
+   ======================================== */
+
+/* Caixa de destaque */
+.highlight-box {
+    background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(0, 204, 111, 0.05)); /* Gradiente verde */
+    border-left: 4px solid #00ff88; /* Borda lateral verde */
+    padding: 30px; /* Espaçamento interno */
+    border-radius: 10px; /* Bordas arredondadas */
+    margin: 40px 0; /* Margem vertical */
+    align-items: center; /* Centraliza verticalmente */
+    justify-content: center; /* Centraliza horizontalmente */
+    text-align: center; /* Texto centralizado */
+}
+
+/* Texto da caixa de destaque */
+.highlight-box p {
+    font-size: 1.2rem; /* Tamanho aumentado */
+    line-height: 1.8; /* Altura de linha aumentada */
+    color: #e0e0e0; /* Cor cinza clara */
+    font-style: italic; /* Itálico */
+    align-items: center; /* Centraliza verticalmente */
+    justify-content: center; /* Centraliza horizontalmente */
+    text-align: center; /* Texto centralizado */
+}
+
+/* ========================================
+   PÁGINA DE SERVIÇOS - LAYOUT ATUALIZADO
+   ======================================== */
+
+/* Conteúdo principal */
+.main-content {
+    margin-top: 120px; /* Compensa header fixo */
+    padding: 40px 0; /* Padding vertical */
+    min-height: calc(100vh - 120px); /* Altura mínima menos header */
+    background-color: #000000; /* Fundo preto */
+}
+
+/* Cabeçalho da página */
+.page-header {
+    text-align: center; /* Texto centralizado */
+    margin-bottom: 60px; /* Margem inferior */
+    padding: 0 20px; /* Padding lateral */
+}
+
+/* Decoração do cabeçalho */
+.header-decoration {
+    display: flex; /* Layout flexbox */
+    align-items: center; /* Alinha itens verticalmente */
+    justify-content: center; /* Centraliza horizontalmente */
+    gap: 10px; /* Espaço entre elementos */
+    margin-bottom: 20px; /* Margem inferior */
+    display: flex; /* Redundante para especificidade */
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center; /* Centraliza verticalmente */
+    gap: 15px; /* Espaço entre elementos */
+    margin-top: 10px; /* Margem superior */
+}
+
+/* Linha decorativa */
+.line-decoration {
+    width: 80px; /* Largura fixa */
+    height: 2px; /* Altura fina */
+    background-color: #ffc243; /* Cor amarela */
+}
+
+/* Ponto decorativo */
+.dot-decoration {
+    width: 10px; /* Largura fixa */
+    height: 10px; /* Altura fixa */
+    background-color: #ffc243; /* Cor amarela */
+    border-radius: 50%; /* Circular */
+}
+
+/* Título da página */
+.page-title {
+    font-size: 48px; /* Tamanho grande */
+    font-weight: bold; /* Negrito */
+    color: #ffc243; /* Cor amarela */
+    letter-spacing: 6px; /* Espaçamento entre letras */
+    text-transform: uppercase; /* Texto em maiúsculas */
+    margin: 20px 0; /* Margem vertical */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fonte específica */
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.9); /* Sombra suave */
+    text-align: center; /* Texto centralizado */
+    position: relative; /* Para possíveis pseudo-elementos */
+    margin-bottom: 30px; /* Margem inferior */
+}
+
+/* SERVIÇOS - SEM CARDS, ALINHADOS */
+
+/* Grid de serviços */
+.servicos-grid {
+    display: grid; /* Layout grid */
+    grid-template-columns: 1fr 1fr; /* Duas colunas iguais */
+    gap: 40px; /* Espaço entre colunas */
+    margin-bottom: 80px; /* Margem inferior */
+    max-width: 1200px; /* Largura máxima */
+    margin-left: auto; /* Centraliza horizontalmente */
+    margin-right: auto; /* Centraliza horizontalmente */
+    padding: 0 20px; /* Padding lateral */
+}
+
+/* Coluna de serviços */
+.servicos-column {
+    display: flex; /* Layout flexbox */
+    flex-direction: column; /* Direção coluna */
+    gap: 30px; /* Espaço entre itens */
+}
+
+/* Item individual de serviço */
+.servico-item {
+    padding: 0; /* Sem padding */
+    transition: all 0.3s ease; /* Transição suave */
+    border-bottom: 1px solid rgba(255, 194, 67, 0.2); /* Borda inferior sutil */
+    padding-bottom: 25px; /* Espaço abaixo do conteúdo */
+}
+
+/* Remove borda do último item */
+.servico-item:last-child {
+    border-bottom: none; /* Sem borda inferior */
+}
+
+/* Cabeçalho do serviço (título + linha + preço) */
+.servico-header {
+    display: flex; /* Layout flexbox */
+    align-items: center; /* Alinha itens verticalmente */
+    justify-content: space-between; /* Espaço entre título e preço */
+    margin-bottom: 8px; /* Margem inferior */
+    gap: 15px; /* Espaço entre elementos */
+}
+
+/* Título do serviço */
+.servico-titulo {
+    font-size: 18px; /* Tamanho médio */
+    font-weight: bold; /* Negrito */
+    color: #ffc243; /* Cor amarela */
+    text-transform: uppercase; /* Texto em maiúsculas */
+    letter-spacing: 1px; /* Pequeno espaçamento entre letras */
+    margin: 0; /* Remove margens */
+    flex-shrink: 0; /* Não reduz tamanho */
+    line-height: 1.3; /* Altura de linha */
+}
+
+/* Linha pontilhada entre título e preço */
+.servico-linha {
+    flex-grow: 1; /* Ocupa espaço disponível */
+    height: 1px; /* Altura fina */
+    border-bottom: 2px dotted rgba(255, 194, 67, 0.4); /* Linha pontilhada amarela */
+    margin-top: 10px; /* Margem superior */
+}
+
+/* Descrição do serviço */
+.servico-descricao {
+    color: #d4d4d8; /* Cor cinza clara */
+    font-size: 14px; /* Tamanho pequeno */
+    line-height: 1.6; /* Altura de linha aumentada */
+    margin-bottom: 8px; /* Margem inferior */
+}
+
+/* Preço do serviço */
+.servico-preco {
+    font-size: 18px; /* Tamanho médio */
+    font-weight: bold; /* Negrito */
+    color: #3bc23b; /* Cor verde */
+    margin: 0; /* Remove margens */
+    text-align: right; /* Alinha à direita */
+}
+
+/* DIVISÓRIA */
+
+/* Linha divisória entre seções */
+.divisoria {
+    width: 100%; /* Largura total */
+    height: 2px; /* Altura fina */
+    background: linear-gradient(90deg, transparent, #ffc243, transparent); /* Gradiente amarelo */
+    margin: 60px 0; /* Margem vertical */
+}
+
+/* COMBOS - COM CARDS ESTILIZADOS */
+
+/* Seção de combos */
+.combos-section {
+    margin-bottom: 80px; /* Margem inferior */
+    padding: 0 20px; /* Padding lateral */
+}
+
+/* Grid de combos */
+.combos-grid {
+    display: grid; /* Layout grid */
+    grid-template-columns: repeat(3, 1fr); /* Três colunas iguais */
+    gap: 30px; /* Espaço entre cards */
+    margin-top: 50px; /* Margem superior */
+    max-width: 1200px; /* Largura máxima */
+    margin-left: auto; /* Centraliza horizontalmente */
+    margin-right: auto; /* Centraliza horizontalmente */
+}
+
+/* Card individual de combo */
+.combo-card {
+    background: linear-gradient(135deg, rgba(3, 118, 3, 0.1), rgba(255, 194, 67, 0.05)); /* Gradiente verde e amarelo */
+    padding: 40px 30px; /* Espaçamento interno */
+    border-radius: 15px; /* Bordas arredondadas */
+    transition: all 0.4s ease; /* Transição suave */
+    border: 2px solid rgb(252, 176, 0); /* Borda amarela */
+    backdrop-filter: blur(10px); /* Efeito de desfoque no fundo */
+    text-align: center; /* Texto centralizado */
+    position: relative; /* Para pseudo-elementos */
+    overflow: hidden; /* Esconde transbordamento */
+}
+
+/* Efeito de brilho animado */
+.combo-card::before {
+    content: ''; /* Conteúdo vazio */
+    position: absolute; /* Posicionamento absoluto */
+    top: 0; /* Topo do card */
+    left: -100%; /* Inicia fora à esquerda */
+    width: 100%; /* Largura total */
+    height: 100%; /* Altura total */
+    background: linear-gradient(90deg, transparent, rgba(255, 194, 67, 0.1), transparent); /* Gradiente de brilho */
+    transition: left 0.6s ease; /* Transição suave */
+}
+
+/* Animação do brilho no hover */
+.combo-card:hover::before {
+    left: 100%; /* Termina fora à direita */
+}
+
+/* Cabeçalho do combo */
+.combo-header {
+    display: flex; /* Layout flexbox */
+    flex-direction: column; /* Direção coluna */
+    margin-bottom: 20px; /* Margem inferior */
+}
+
+/* Título do combo */
+.combo-titulo {
+    font-size: 22px; /* Tamanho médio */
+    font-weight: bold; /* Negrito */
+    color: #ffc243; /* Cor amarela */
+    text-transform: uppercase; /* Texto em maiúsculas */
+    letter-spacing: 1.5px; /* Espaçamento entre letras */
+    margin-bottom: 15px; /* Margem inferior */
+    text-shadow: 0 0 10px rgba(215, 151, 11, 0.708); /* Sombra amarela */
+}
+
+/* Linha decorativa do combo */
+.combo-linha {
+    width: 60px; /* Largura fixa */
+    height: 3px; /* Altura */
+    background: linear-gradient(90deg, #ffc243, #037603); /* Gradiente amarelo para verde */
+    margin: 0 auto 15px auto; /* Centraliza e adiciona margem */
+    border-radius: 2px; /* Bordas levemente arredondadas */
+}
+
+/* Descrição do combo */
+.combo-descricao {
+    color: #d4d4d8; /* Cor cinza clara */
+    font-size: 15px; /* Tamanho pequeno */
+    line-height: 1.6; /* Altura de linha aumentada */
+    margin: 15px 0; /* Margem vertical */
+    font-style: italic; /* Itálico */
+}
+
+/* Preço do combo */
+.combo-preco {
+    font-size: 28px; /* Tamanho grande */
+    font-weight: bold; /* Negrito */
+    color: #037603; /* Cor verde */
+    margin: 20px 0 0 0; /* Margem superior */
+    text-shadow: 0 0 15px rgba(3, 118, 3, 0.5); /* Sombra verde */
+}
+
+/* ========================================
+   CALL TO ACTION BOX
+   ======================================== */
+
+/* Seção da caixa CTA */
+.caixa-section {
+    text-align: center; /* Texto centralizado */
+}
+
+/* Caixa de call to action */
+.caixa-box {
+    display: inline-block; /* Display inline-block */
+    background: linear-gradient(to right, #d97706, #f59e0b); /* Gradiente laranja */
+    padding: 50px; /* Espaçamento interno generoso */
+    border-radius: 10px; /* Bordas arredondadas */
+    box-shadow: 0 25px 50px -12px rgba(217, 119, 6, 0.3); /* Sombra laranja */
+}
+
+/* Título da CTA */
+.caixa-box h3 {
+    font-size: 1.75rem; /* Tamanho relativo */
+    font-weight: bold; /* Negrito */
+    color: white; /* Cor branca */
+    margin-bottom: 20px; /* Margem inferior */
+}
+
+/* Texto da CTA */
+.caixa-box p {
+    color: rgba(255, 255, 255, 0.9); /* Branco semi-transparente */
+    margin-bottom: 30px; /* Margem inferior */
+    font-size: 1.125rem; /* Tamanho relativo */
+}
+
+/* Botão da CTA */
+.caixa-button {
+    background-color: white; /* Fundo branco */
+    color: #d97706; /* Texto laranja */
+    font-weight: bold; /* Negrito */
+    padding: 15px 40px; /* Espaçamento interno */
+    border-radius: 50px; /* Bordas completamente arredondadas */
+    border: none; /* Sem borda */
+    cursor: pointer; /* Cursor de pointer */
+    font-size: 1rem; /* Tamanho padrão */
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3); /* Sombra */
+    transition: all 0.3s; /* Transição suave */
+    text-decoration: none; /* Remove sublinhado */
+    display: inline-block; /* Display inline-block */
+}
+
+/* Efeito hover no botão CTA */
+.caixa-button:hover {
+    box-shadow: 5px 5px 0px #037603e2; /* Sombra verde */
+    color: #037603e2; /* Texto verde */
+    transition: all 0.3s; /* Transição suave */
+    border: none; /* Sem borda */
+    text-decoration: none; /* Remove sublinhado */
+}
+
+/* ========================================
+   WHATSAPP FLOAT
+   ======================================== */
+
+/* Botão flutuante do WhatsApp */
+.bt-whatsApp {
+    left: 25px; /* Distância da esquerda */
+    position: fixed; /* Posição fixa na tela */
+    width: 60px; /* Largura fixa */
+    height: 60px; /* Altura fixa */
+    bottom: 40px; /* Distância do fundo */
+    z-index: 100; /* Acima da maioria dos elementos */
+    display: block; /* Display block */
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+/* Rodapé principal */
+#footer {
+    margin-top: auto; /* Empurra para o fundo se necessário */
+    background-color: #000000; /* Fundo preto */
+    color: #ffc243; /* Cor amarela */
+    padding: 30px 0 10px; /* Padding vertical */
+    position: relative; /* Para posicionamento */
+    bottom: 0; /* Alinha na base */
+    width: 100%; /* Largura total */
+    text-align: center; /* Texto centralizado */
+}
+
+/* Linha horizontal decorativa */
+.traçoH {
+    border-top: 2px solid rgb(255, 255, 255); /* Linha branca no topo */
+    margin-bottom: 20px; /* Margem inferior */
+}
+
+/* Linha de marcação verde */
+.linhaM {
+    height: 10px; /* Altura fixa */
+    background-color: #01a451; /* Cor verde */
+}
+
+/* Conteúdo do footer */
+.FooterConteudo {
+    padding: 0 20px; /* Padding lateral */
+}
+
+/* Container do footer */
+.FooterConteudo .container {
+    max-width: 1200px; /* Largura máxima */
+    margin: 0 auto; /* Centraliza horizontalmente */
+}
+
+/* Linha do footer */
+.FooterConteudo .row {
+    display: flex; /* Layout flexbox */
+    flex-wrap: wrap; /* Quebra linha se necessário */
+    justify-content: space-between; /* Espaço entre colunas */
+    align-items: flex-start; /* Alinha itens no topo */
+    width: 100%; /* Largura total */
+    gap: 30px; /* Espaço entre colunas */
+}
+
+/* Colunas do footer */
+.FooterConteudo .row > div {
+    padding: 0 15px; /* Padding lateral */
+    flex: 1; /* Cresce igualmente */
+    min-width: 250px; /* Largura mínima */
+}
+
+/* Título das seções do footer */
+.FooterTitulo {
+    margin: 0 0 12px 0; /* Margem inferior */
+    color: #ffc243; /* Cor amarela */
+    font-size: 17px; /* Tamanho médio */
+    font-weight: 600; /* Peso semi-negrito */
+    letter-spacing: 0.5px; /* Pequeno espaçamento entre letras */
+}
+
+/* Texto do footer */
+.FooterConteudo p {
+    color: #ffc243; /* Cor amarela */
+    margin-bottom: 15px; /* Margem inferior */
+    font-size: 16px; /* Tamanho padrão */
+    font-weight: 300; /* Peso leve */
+    line-height: 1.5; /* Altura de linha */
+}
+
+/* Ícones no texto do footer */
+.FooterConteudo p svg {
+    margin-right: 8px; /* Espaço à direita do ícone */
+    vertical-align: middle; /* Alinha verticalmente com texto */
+}
+
+/* Container da logo no footer */
+.FooterLogo {
+    display: flex; /* Layout flexbox */
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center; /* Centraliza verticalmente */
+    margin: 0 0 10px 0; /* Margem inferior */
+    height: auto; /* Altura automática */
+}
+
+/* Imagem do footer */
+#FooterIMG {
+    width: 140px; /* Largura fixa */
+    height: 140px; /* Altura fixa */
+    object-fit: contain; /* Mantém proporção */
+    transition: transform 0.3s ease; /* Transição suave */
+}
+
+/* Efeito hover na imagem do footer */
+#FooterIMG:hover {
+    transform: scale(1.05); /* Aumenta levemente */
+}
+
+/* ========================================
+   CARD DE REDES SOCIAIS
+   ======================================== */
+
+/* Card de redes sociais */
+.card {
+    max-width: fit-content; /* Largura conforme conteúdo */
+    border-radius: 15px; /* Bordas arredondadas */
+    display: flex; /* Layout flexbox */
+    flex-direction: column; /* Direção coluna */
+    align-content: center; /* Alinha conteúdo ao centro */
+    justify-content: center; /* Centraliza verticalmente */
+    gap: 1rem; /* Espaço entre elementos */
+    backdrop-filter: blur(15px); /* Efeito de desfoque no fundo */
+    box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.192), /* Sombra interna */
+        inset 0 0 5px rgba(255, 255, 255, 0.274), 0 5px 5px rgba(0, 0, 0, 0.164); /* Sombra externa */
+    transition: 0.5s; /* Transição suave */
+    background: rgba(173, 173, 173, 0.05); /* Fundo cinza muito transparente */
+    height: 220px; /* Altura fixa */
+    margin: 0 auto; /* Centraliza horizontalmente */
+    width: 200px; /* Largura fixa */
+}
+
+/* Efeito hover no card */
+.card:hover {
+    animation: ease-out 5s; /* Animação suave */
+    background: rgba(173, 173, 173, 0.05); /* Mantém fundo */
+}
+
+/* Lista de ícones sociais */
+.card ul {
+    padding: 1rem; /* Espaçamento interno */
+    display: flex; /* Layout flexbox */
+    list-style: none; /* Remove marcadores */
+    gap: 1rem; /* Espaço entre itens */
+    align-items: center; /* Centraliza verticalmente */
+    justify-content: center; /* Centraliza horizontalmente */
+    align-content: center; /* Alinha conteúdo ao centro */
+    flex-wrap: wrap; /* Quebra linha se necessário */
+    flex-direction: column; /* Direção coluna */
+}
+
+/* Itens da lista */
+.card ul li {
+    cursor: pointer; /* Cursor de pointer */
+}
+
+/* Ícones SVG */
+.svg {
+    transition: all 0.3s; /* Transição suave */
+    padding: 1rem; /* Espaçamento interno */
+    height: 55px; /* Altura fixa */
+    width: 55px; /* Largura fixa */
+    border-radius: 100%; /* Circular */
+    color: rgb(255, 174, 0); /* Cor laranja */
+    fill: currentColor; /* Preenche com a cor atual */
+    box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.3), /* Sombra interna */
+        inset 0 0 5px rgba(255, 255, 255, 0.5), 0 5px 5px rgba(0, 0, 0, 0.164); /* Sombra externa */
+}
+
+/* Texto de tooltip */
+.text {
+    opacity: 0; /* Inicialmente invisível */
+    border-radius: 5px; /* Bordas arredondadas */
+    padding: 5px; /* Espaçamento interno */
+    transition: all 0.3s; /* Transição suave */
+    color: rgb(255, 174, 0); /* Cor laranja */
+    background-color: rgba(255, 255, 255, 0.3); /* Fundo branco transparente */
+    position: absolute; /* Posicionamento absoluto */
+    z-index: 9999; /* Acima de tudo */
+    box-shadow: -5px 0 1px rgba(153, 153, 153, 0.2), /* Sombra múltipla */
+        -10px 0 1px rgba(153, 153, 153, 0.2),
+        inset 0 0 20px rgba(255, 255, 255, 0.3),
+        inset 0 0 5px rgba(255, 255, 255, 0.5), 0 5px 5px rgba(0, 0, 0, 0.082);
+}
+
+/* Container do ícone social */
+.iso-pro {
+    transition: 0.5s; /* Transição suave */
+    position: relative; /* Para posicionamento de filhos absolutos */
+}
+
+/* Efeito hover no ícone */
+.iso-pro:hover a > .svg {
+    transform: translate(15px, -15px); /* Move para direita e cima */
+    border-radius: 100%; /* Mantém circular */
+}
+
+/* Mostra tooltip no hover */
+.iso-pro:hover .text {
+    opacity: 1; /* Torna visível */
+    transform: translate(25px, -2px) skew(-5deg); /* Posiciona e inclina */
+}
+
+/* Efeito no SVG no hover */
+.iso-pro:hover .svg {
+    transform: translate(5px, -5px); /* Move levemente */
+}
+
+/* Anéis de efeito */
+.iso-pro span {
+    opacity: 0; /* Inicialmente invisíveis */
+    position: absolute; /* Posicionamento absoluto */
+    box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.3), /* Sombra interna */
+        inset 0 0 5px rgba(255, 255, 255, 0.5), 0 5px 5px rgba(0, 0, 0, 0.164); /* Sombra externa */
+    border-radius: 50%; /* Circular */
+    transition: all 0.3s; /* Transição suave */
+    height: 55px; /* Mesma altura do ícone */
+    width: 55px; /* Mesma largura do ícone */
+}
+
+/* Mostra anéis no hover */
+.iso-pro:hover span {
+    opacity: 1; /* Torna visíveis */
+}
+
+/* Primeiro anel com opacidade baixa */
+.iso-pro:hover span:nth-child(1) {
+    opacity: 0.2; /* Quase transparente */
+}
+
+/* Segundo anel */
+.iso-pro:hover span:nth-child(2) {
+    opacity: 0.4; /* Semi-transparente */
+    transform: translate(5px, -5px); /* Move levemente */
+}
+
+/* Terceiro anel */
+.iso-pro:hover span:nth-child(3) {
+    opacity: 0.6; /* Menos transparente */
+    transform: translate(10px, -10px); /* Move mais */
+}
+
+/* Créditos do footer */
+.créditos {
+    text-align: center; /* Texto centralizado */
+    color: #ffc243; /* Cor amarela */
+    font-weight: 400; /* Peso normal */
+    font-size: 12px; /* Tamanho pequeno */
+    margin-top: 10px; /* Margem superior */
+}
+
+/* ========================================
+   HOVER EFFECTS PARA DESKTOP
+   ======================================== */
+
+@media (min-width: 769px) {
+    /* Efeito hover nos itens de serviço */
+    .servico-item:hover {
+        transform: translateX(5px); /* Move para direita */
+    }
+
+    /* Muda cor do título no hover */
+    .servico-item:hover .servico-titulo {
+        color: #ffd700; /* Amarelo mais brilhante */
+    }
+
+    /* Efeito hover nos cards de combo */
+    .combo-card:hover {
+        transform: translateY(-10px); /* Eleva o card */
+        box-shadow: 0 15px 30px rgba(255, 194, 67, 0.3); /* Sombra amarela */
+        border-color: rgba(255, 194, 67, 0.5); /* Borda amarela mais visível */
+    }
+
+    /* Muda cor do título do combo no hover */
+    .combo-card:hover .combo-titulo {
+        color: #ffd700; /* Amarelo mais brilhante */
+    }
+
+    /* Efeito no preço do combo no hover */
+    .combo-card:hover .combo-preco {
+        color: #04a304; /* Verde mais brilhante */
+        text-shadow: 0 0 20px rgba(4, 163, 4, 0.7); /* Sombra verde mais intensa */
+    }
+}
+
+/* ========================================
+   RESPONSIVIDADE - MOBILE FIRST
+   ======================================== */
+
+/* Tablets */
+@media (max-width: 991px) {
+    /* Navbar em tablets */
+    .navbar {
+        padding: 0 15px; /* Padding lateral reduzido */
+    }
+
+    /* Menu colapsável */
+    .navbar-collapse {
+        background: linear-gradient(135deg, rgba(3, 118, 3, 0.98) 0%, rgba(3, 118, 3, 0.95) 100%); /* Gradiente verde */
+        margin-top: 20px; /* Margem superior */
+        padding: 25px 20px; /* Espaçamento interno */
+        border-radius: 12px; /* Bordas arredondadas */
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); /* Sombra */
+        animation: slideDown 0.4s ease-out; /* Animação de deslize */
+        max-height: 80vh; /* Altura máxima */
+        overflow-y: auto; /* Scroll vertical se necessário */
+    }
+
+    /* Animação do menu colapsável */
+    @keyframes slideDown {
+        from {
+            opacity: 0; /* Invisível */
+            transform: translateY(-20px); /* Deslocado para cima */
+        }
+        to {
+            opacity: 1; /* Visível */
+            transform: translateY(0); /* Posição normal */
+        }
+    }
+
+    /* Esconde divisores em mobile */
+    .nav-divider {
+        display: none; /* Remove divisores */
+    }
+    
+    /* Navbar em coluna */
+    .navbar-nav {
+        flex-direction: column; /* Direção coluna */
+        align-items: stretch; /* Estica itens */
+        width: 100%; /* Largura total */
+        gap: 0; /* Sem espaço entre itens */
+    }
+    
+    /* Seções da navbar em coluna */
+    .nav-section-left,
+    .nav-section-center,
+    .nav-section-right {
+        width: 100%; /* Largura total */
+        flex-direction: column; /* Direção coluna */
+        align-items: stretch; /* Estica itens */
+        margin: 0; /* Remove margens */
+        padding: 0; /* Remove preenchimentos */
+    }
+
+    /* Botões em layout mobile */
+    .nav-section-left .botaoTextoAtual,
+    .nav-section-center .botaoTexto {
+        display: block; /* Display block */
+        width: 100%; /* Largura total */
+        padding: 14px 18px; /* Espaçamento interno */
+        text-align: left; /* Texto alinhado à esquerda */
+        border-radius: 8px; /* Bordas arredondadas */
+        transition: all 0.3s ease; /* Transição suave */
+        margin: 5px 0; /* Margem vertical */
+        font-size: 17px; /* Tamanho aumentado */
+        font-weight: 500; /* Peso médio */
+    }
+
+    /* Remove linhas animadas em mobile */
+    .nav-section-left .botaoTextoAtual::before,
+    .nav-section-center .botaoTexto::before {
+        display: none; /* Esconde pseudo-elementos */
+    }
+
+    /* Efeito hover em mobile */
+    .nav-section-left .botaoTextoAtual:hover,
+    .nav-section-center .botaoTexto:hover {
+        background-color: rgba(255, 194, 67, 0.25); /* Fundo amarelo */
+        padding-left: 25px; /* Indenta texto */
+        color: #ffc506; /* Cor amarela */
+    }
+
+    /* Botão WhatsApp em mobile */
+    .nav-section-right .botaoTextoZap {
+        display: flex; /* Layout flexbox */
+        align-items: center; /* Centraliza verticalmente */
+        justify-content: center; /* Centraliza horizontalmente */
+        gap: 10px; /* Espaço entre ícone e texto */
+        width: 100%; /* Largura total */
+        padding: 16px 20px; /* Espaçamento interno */
+        text-align: center; /* Texto centralizado */
+        margin-top: 20px; /* Margem superior */
+        font-size: 18px; /* Tamanho aumentado */
+        font-weight: 600; /* Peso semi-negrito */
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); /* Sombra */
+    }
+
+    /* Menu dropdown em mobile */
+    .menu {
+        width: 100%; /* Largura total */
+        margin: 10px 0; /* Margem vertical */
+    }
+
+    /* Links do menu em mobile */
+    .menu .link {
+        width: 100%; /* Largura total */
+        padding: 14px 18px; /* Espaçamento interno */
+        justify-content: space-between; /* Espaço entre texto e ícone */
+        border-radius: 8px; /* Bordas arredondadas */
+        background-color: rgba(0, 0, 0, 0.1); /* Fundo escuro sutil */
+        font-size: 17px; /* Tamanho aumentado */
+        font-weight: 500; /* Peso médio */
+    }
+
+    /* Banner reduzido em tablets */
+    .banner-servicos {
+        height: 400px; /* Altura reduzida */
+    }
+
+    /* Título do banner em tablets */
+    .banner-servicos h1 {
+        font-size: 50px; /* Tamanho reduzido */
+    }
+
+    /* Subtítulo do banner em tablets */
+    .banner-subtitle {
+        font-size: 22px; /* Tamanho reduzido */
+    }
+
+    /* Conteúdo principal em tablets */
+    .main-content {
+        margin-top: 100px; /* Margem superior reduzida */
+    }
+
+    /* Título da página em tablets */
+    .page-title {
+        font-size: 36px; /* Tamanho reduzido */
+        letter-spacing: 4px; /* Espaçamento reduzido */
+    }
+
+    /* Grid de serviços em tablets */
+    .servicos-grid {
+        grid-template-columns: 1fr; /* Uma coluna */
+        gap: 30px; /* Espaço entre itens */
+        max-width: 600px; /* Largura máxima */
+    }
+
+    /* Grid de combos em tablets */
+    .combos-grid {
+        grid-template-columns: 1fr; /* Uma coluna */
+        gap: 25px; /* Espaço entre cards */
+        max-width: 400px; /* Largura máxima */
+    }
+
+    /* Seções em coluna única */
+    .section {
+        grid-template-columns: 1fr; /* Uma coluna */
+        gap: 40px; /* Espaço entre conteúdo e imagem */
+    }
+
+    /* Texto em tablets */
+    .text-content p {
+        font-size: 1rem; /* Tamanho padrão */
+        margin-bottom: 18px; /* Margem inferior reduzida */
+    }
+
+    /* Título de seção em tablets */
+    .section-title h2 {
+        font-size: 1.75rem; /* Tamanho reduzido */
+    }
+
+    /* Imagens em tablets */
+    .image-vertical,
+    .image-horizontal {
+        height: 350px; /* Altura reduzida */
+    }
+
+    /* Grid de profissionais em tablets */
+    .profissionais-grid {
+        gap: 30px; /* Espaço reduzido entre cards */
+    }
+
+    /* Cards de vídeo em tablets */
+    .video-card {
+        width: 300px; /* Largura reduzida */
+        height: 400px; /* Altura reduzida */
+    }
+
+    /* Footer em tablets */
+    .FooterConteudo .row {
+        flex-direction: row; /* Mantém em linha */
+        justify-content: space-around; /* Espaço ao redor */
+    }
+
+    /* Colunas do footer em tablets */
+    .FooterConteudo .row > div {
+        flex: 0 0 calc(50% - 30px); /* Duas colunas */
+        min-width: unset; /* Remove largura mínima */
+        text-align: center; /* Texto centralizado */
+    }
+
+    /* Imagem do footer em tablets */
+    #FooterIMG {
+        width: 120px; /* Largura reduzida */
+        height: 120px; /* Altura reduzida */
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    /* Logo em mobile */
+    #imagemLogo {
+        width: 80px; /* Largura reduzida */
+        height: 80px; /* Altura reduzida */
+    }
+
+    /* Header em mobile */
+    .header {
+        height: 80px; /* Altura reduzida */
+    }
+
+    /* Banner em mobile */
+    .banner-servicos {
+        height: 350px; /* Altura reduzida */
+        margin-top: 80px; /* Margem superior reduzida */
+        background-attachment: scroll; /* Remove efeito parallax */
+    }
+
+    /* Título do banner em mobile */
+    .banner-servicos h1 {
+        font-size: 40px; /* Tamanho reduzido */
+        letter-spacing: 2px; /* Espaçamento reduzido */
+    }
+
+    /* Subtítulo do banner em mobile */
+    .banner-subtitle {
+        font-size: 18px; /* Tamanho reduzido */
+    }
+
+    /* Conteúdo principal em mobile */
+    .main-content {
+        margin-top: 90px; /* Margem superior reduzida */
+        padding: 20px 0; /* Padding vertical reduzido */
+    }
+
+    /* Título da página em mobile */
+    .page-title {
+        font-size: 28px; /* Tamanho reduzido */
+        letter-spacing: 2px; /* Espaçamento reduzido */
+    }
+
+    /* Coluna de serviços em mobile */
+    .servicos-column {
+        gap: 25px; /* Espaço reduzido entre itens */
+    }
+
+    /* Título de serviço em mobile */
+    .servico-titulo {
+        font-size: 16px; /* Tamanho reduzido */
+    }
+
+    /* Preço de serviço em mobile */
+    .servico-preco {
+        font-size: 16px; /* Tamanho reduzido */
+    }
+
+    /* Título de combo em mobile */
+    .combo-titulo {
+        font-size: 18px; /* Tamanho reduzido */
+    }
+
+    /* Preço de combo em mobile */
+    .combo-preco {
+        font-size: 24px; /* Tamanho reduzido */
+    }
+
+    /* Caixa CTA em mobile */
+    .caixa-box {
+        padding: 30px 20px; /* Padding reduzido */
+        width: 90%; /* Largura relativa */
+    }
+
+    /* Botão WhatsApp em mobile */
+    .bt-whatsApp {
+        left: 15px; /* Mais próximo da borda */
+        bottom: 20px; /* Mais próximo do fundo */
+        width: 50px; /* Tamanho reduzido */
+        height: 50px; /* Tamanho reduzido */
+    }
+
+    /* Título de seção em mobile */
+    .section-title h2 {
+        font-size: 1.5rem; /* Tamanho reduzido */
+    }
+
+    /* Texto em mobile */
+    .text-content p {
+        font-size: 0.95rem; /* Tamanho reduzido */
+        line-height: 1.6; /* Altura de linha reduzida */
+    }
+
+    /* Título principal de seção em mobile */
+    .section-main-title {
+        font-size: 32px; /* Tamanho reduzido */
+    }
+
+    /* Seções em mobile */
+    .section {
+        gap: 35px; /* Espaço reduzido */
+        margin-bottom: 60px; /* Margem inferior reduzida */
+    }
+
+    /* Imagens em mobile */
+    .image-vertical,
+    .image-horizontal {
+        height: 300px; /* Altura reduzida */
+    }
+
+    /* Cards de vídeo em mobile */
+    .video-card {
+        width: 280px; /* Largura reduzida */
+        height: 380px; /* Altura reduzida */
+    }
+
+    /* Ícone de play em mobile */
+    .play-icon {
+        margin-left: 215px; /* Posição ajustada */
+        margin-bottom: 315px; /* Posição ajustada */
+    }
+
+    /* Caixa de destaque em mobile */
+    .highlight-box p {
+        font-size: 1rem; /* Tamanho reduzido */
+    }
+
+    /* Footer em mobile */
+    .FooterConteudo .row {
+        flex-direction: column; /* Uma coluna */
+        gap: 40px; /* Espaço entre seções */
+    }
+
+    /* Colunas do footer em mobile */
+    .FooterConteudo .row > div {
+        flex: 0 0 100%; /* Largura total */
+        min-width: unset; /* Remove largura mínima */
+        text-align: center; /* Texto centralizado */
+        padding: 0; /* Remove padding */
+    }
+
+    /* Imagem do footer em mobile */
+    #FooterIMG {
+        width: 110px; /* Largura reduzida */
+        height: 110px; /* Altura reduzida */
+    }
+
+    /* Título do footer em mobile */
+    .FooterTitulo {
+        font-size: 16px; /* Tamanho reduzido */
+    }
+
+    /* Texto do footer em mobile */
+    .FooterConteudo p {
+        font-size: 14px; /* Tamanho reduzido */
+    }
+
+    /* Card de redes em mobile */
+    .card {
+        width: 180px; /* Largura reduzida */
+        height: 200px; /* Altura reduzida */
+    }
+}
+
+/* Mobile Pequeno */
+@media (max-width: 480px) {
+    /* Logo em mobile pequeno */
+    #imagemLogo {
+        width: 70px; /* Largura ainda menor */
+        height: 70px; /* Altura ainda menor */
+    }
+
+    /* Header em mobile pequeno */
+    .header {
+        height: 70px; /* Altura ainda menor */
+    }
+
+    /* Banner em mobile pequeno */
+    .banner-servicos {
+        height: 300px; /* Altura ainda menor */
+    }
+
+    /* Título do banner em mobile pequeno */
+    .banner-servicos h1 {
+        font-size: 32px; /* Tamanho ainda menor */
+    }
+
+    /* Subtítulo do banner em mobile pequeno */
+    .banner-subtitle {
+        font-size: 16px; /* Tamanho ainda menor */
+    }
+
+    /* Conteúdo principal em mobile pequeno */
+    .main-content {
+        margin-top: 80px; /* Margem superior ainda menor */
+    }
+
+    /* Título da página em mobile pequeno */
+    .page-title {
+        font-size: 24px; /* Tamanho ainda menor */
+        letter-spacing: 1px; /* Espaçamento mínimo */
+    }
+
+    /* Cabeçalho de serviço em mobile pequeno */
+    .servico-header {
+        flex-direction: column; /* Empilha título e preço */
+        align-items: flex-start; /* Alinha à esquerda */
+        gap: 5px; /* Espaço reduzido */
+    }
+
+    /* Linha de serviço em mobile pequeno */
+    .servico-linha {
+        width: 100%; /* Largura total */
+        margin-top: 5px; /* Margem reduzida */
+    }
+
+    /* Preço de serviço em mobile pequeno */
+    .servico-preco {
+        text-align: left; /* Alinha à esquerda */
+        width: 100%; /* Largura total */
+    }
+
+    /* Grid de combos em mobile pequeno */
+    .combos-grid {
+        gap: 20px; /* Espaço reduzido */
+    }
+
+    /* Card de combo em mobile pequeno */
+    .combo-card {
+        padding: 30px 20px; /* Padding reduzido */
+    }
+
+    /* Título de seção em mobile pequeno */
+    .section-title {
+        flex-direction: column; /* Empilha ícone e título */
+        align-items: flex-start; /* Alinha à esquerda */
+        gap: 10px; /* Espaço reduzido */
+    }
+
+    /* Título de seção em mobile pequeno */
+    .section-title h2 {
+        font-size: 1.25rem; /* Tamanho ainda menor */
+    }
+
+    /* Texto em mobile pequeno */
+    .text-content p {
+        font-size: 0.875rem; /* Tamanho ainda menor */
+    }
+
+    /* Seções em mobile pequeno */
+    .section {
+        gap: 30px; /* Espaço reduzido */
+    }
+
+    /* Imagens em mobile pequeno */
+    .image-vertical,
+    .image-horizontal {
+        height: 250px; /* Altura ainda menor */
+    }
+
+    /* Cards de vídeo em mobile pequeno */
+    .video-card {
+        width: 260px; /* Largura ainda menor */
+        height: 350px; /* Altura ainda menor */
+    }
+
+    /* Ícone de play em mobile pequeno */
+    .play-icon {
+        margin-left: 195px; /* Posição ajustada */
+        margin-bottom: 285px; /* Posição ajustada */
+        width: 45px; /* Tamanho reduzido */
+        height: 45px; /* Tamanho reduzido */
+    }
+
+    /* Triângulo do play em mobile pequeno */
+    .play-icon::after {
+        border-left: 15px solid #000; /* Tamanho reduzido */
+        border-top: 10px solid transparent; /* Tamanho reduzido */
+        border-bottom: 10px solid transparent; /* Tamanho reduzido */
+    }
+
+    /* Imagem do footer em mobile pequeno */
+    #FooterIMG {
+        width: 100px; /* Largura ainda menor */
+        height: 100px; /* Altura ainda menor */
+    }
+
+    /* Título do footer em mobile pequeno */
+    .FooterTitulo {
+        font-size: 15px; /* Tamanho ainda menor */
+    }
+
+    /* Texto do footer em mobile pequeno */
+    .FooterConteudo p {
+        font-size: 13px; /* Tamanho ainda menor */
+    }
+
+    /* Card de redes em mobile pequeno */
+    .card {
+        width: 160px; /* Largura ainda menor */
+        height: 180px; /* Altura ainda menor */
+    }
+
+    /* Ícones sociais em mobile pequeno */
+    .svg {
+        height: 50px; /* Tamanho reduzido */
+        width: 50px; /* Tamanho reduzido */
+        padding: 0.8rem; /* Padding reduzido */
+    }
+
+    /* Caixa de destaque em mobile pequeno */
+    .highlight-box {
+        padding: 20px; /* Padding reduzido */
+    }
+
+    /* Texto de destaque em mobile pequeno */
+    .highlight-box p {
+        font-size: 0.9rem; /* Tamanho reduzido */
+    }
+
+    /* Título da CTA em mobile pequeno */
+    .caixa-box h3 {
+        font-size: 1.4rem; /* Tamanho reduzido */
+    }
+
+    /* Texto da CTA em mobile pequeno */
+    .caixa-box p {
+        font-size: 0.95rem; /* Tamanho reduzido */
+    }
+}
